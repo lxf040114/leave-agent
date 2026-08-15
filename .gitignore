@@ -1,0 +1,7 @@
+.venv/
+.env
+chroma_db/
+chroma_leave_db/
+__pycache__/
+*.pyc
+streamlit.log
