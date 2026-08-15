@@ -9,7 +9,7 @@ from agent import LeaveAgent
 
 st.set_page_config(page_title="智能请假审批 Agent", page_icon="🏢")
 st.title("🏢 智能请假审批 Agent")
-st.caption("提交请假申请 → Agent 自动 解析 → 检索制度 → 合规判定 → 生成审批意见")
+st.caption("提交请假申请 → Agent 通过 Function Calling 自主调度工具（解析 / 检索 / 判定）→ 生成审批意见")
 
 EXAMPLES = {
     "合规·病假带证明": "我是张三，想请病假3天，从下周一（2026-08-17）到下周三，感冒发烧去医院看了，有病历。",
@@ -56,6 +56,17 @@ if result:
     clauses = result.get("clauses", [])
     judge = result.get("judgement", {})
     reply = result.get("reply", "")
+
+    # —— 新增：展示 Agent 自主 Function Calling 的工具调用轨迹 ——
+    trace = result.get("trace", [])
+    if trace:
+        with st.expander("🛠️ Agent 自主调用的工具（Function Calling 轨迹）", expanded=True):
+            for i, t in enumerate(trace, 1):
+                args = t.get("args", {})
+                args_disp = "，".join(f"{k}=“{v}”" for k, v in args.items()) if args else "（无参数）"
+                st.markdown(f"{i}. 调用 **`{t['name']}`**  →  {args_disp}")
+        st.caption("上面的工具由大模型自己决定调用：它根据申请内容自主判断要检索什么、查几次，"
+                   "而非写死的流水线。")
 
     # 第1步 解析
     with st.expander("① 解析申请（结构化字段）", expanded=True):
