@@ -1,5 +1,7 @@
 # 智能请假审批 Agent（项目2）
 
+🌐 **在线 Demo**：https://leave-agent-k3kp9aphepy6qzbeawwwxk.streamlit.app/
+
 一个会"自己分步干活"的 LLM Agent：收到一句自然语言请假申请后，通过 **Function Calling（函数调用）**
 让大模型**自主决定**调用哪些工具、以什么顺序、传什么参数，完成
 **解析申请 → 检索公司制度 → 合规判定 → 生成审批意见**，并输出结构化审批结论。
