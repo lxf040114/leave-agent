@@ -4,7 +4,18 @@
 """
 
 import json
+import os
 import streamlit as st
+
+# Streamlit Cloud 部署：从 Secrets 读取 API Key，兼容本地 .env/环境变量
+if "DEEPSEEK_API_KEY" not in os.environ:
+    try:
+        _k = st.secrets.get("DEEPSEEK_API_KEY")
+        if _k:
+            os.environ["DEEPSEEK_API_KEY"] = _k
+    except Exception:
+        pass
+
 from agent import LeaveAgent
 
 st.set_page_config(page_title="智能请假审批 Agent", page_icon="🏢")

@@ -1,0 +1,8 @@
+services:
+  leave-agent:
+    build: .
+    ports:
+      - "8502:8502"
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+    restart: unless-stopped
